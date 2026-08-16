@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.mini.customEx.DocNotFoundException;
+import com.mini.customEx.NegativeFeeFoundException;
 import com.mini.entity.Doctor;
 import com.mini.model.DocModel;
 import com.mini.repositry.IDocRepo;
@@ -88,7 +89,9 @@ public class DocServiceImpl implements IDocService {
 	        BeanUtils.copyProperties(n, dm);
 	        
 	        // Apply your exact business logic here
-	        if (dm.getFee() < 500.0) {
+	        if(dm.getFee()<=0) {
+	        		throw new NegativeFeeFoundException("Fee must not be postive value");
+	        }else if (dm.getFee() < 500.0) {
 	            dm.setDiscount(10.0);
 	        } else {
 	            dm.setDiscount(20.0);
